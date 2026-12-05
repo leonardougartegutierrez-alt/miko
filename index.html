@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171512">
+  <meta name="description" content="Reparación profesional de celulares, venta de teléfonos y accesorios. Servicio rápido, garantía y atención personalizada.">
+  <title>Miko Móvil — Reparación y tecnología móvil</title>
+  <style>
+    :root {
+      --ink: #171512;
+      --ink-soft: #211e19;
+      --paper: #f5f0e8;
+      --white: #fffdf9;
+      --muted: #a9a197;
+      --accent: #d2b48c;
+      --accent-rgb: 210,180,140;
+      --accent-dark: #8b6846;
+      --line: rgba(255,255,255,.12);
+      --radius: 22px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+
+    .topbar {
+      background: var(--ink);
+      color: #e7ded2;
+      font-size: 12px;
+      letter-spacing: .03em;
+      padding: 10px 0;
+    }
+    .topbar .wrap { display: flex; justify-content: space-between; gap: 16px; }
+    .topbar strong { color: var(--accent); font-weight: 600; }
+    .nav-shell { background: var(--ink); color: var(--white); }
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 800; letter-spacing: -.06em; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      color: var(--ink);
+      background: var(--accent);
+    }
+    .brand-mark svg { width: 19px; height: 19px; }
+    .brand span:last-child { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 32px; color: #cec3b5; font-size: 13px; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .catalog-button, .menu-button {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--white);
+      cursor: pointer;
+    }
+    .catalog-button { height: 42px; padding: 0 15px; border-radius: 999px; display: flex; align-items: center; font-size: 12px; }
+    .catalog-button:hover { border-color: var(--accent); color: var(--accent); }
+    .menu-button { display: none; width: 42px; height: 42px; border-radius: 50%; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+      background:
+        radial-gradient(ellipse at 75% 48%, rgba(169,127,83,.15), transparent 34%),
+        var(--ink);
+      min-height: 610px;
+      display: flex;
+      align-items: center;
+    }
+    .hero::after {
+      position: absolute;
+      content: "";
+      width: 560px;
+      height: 560px;
+      border: 1px solid rgba(210,180,140,.12);
+      border-radius: 50%;
+      right: 3%;
+      top: 50%;
+      transform: translateY(-50%);
+      box-shadow: 0 0 0 65px rgba(210,180,140,.035), 0 0 0 130px rgba(210,180,140,.02);
+      pointer-events: none;
+    }
+    .hero-inner { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 30px; padding: 74px 0 86px; position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+    h1 { max-width: 600px; margin: 20px 0 19px; font-size: clamp(44px, 6vw, 72px); line-height: .99; letter-spacing: -.07em; font-weight: 750; }
+    h1 span { color: var(--accent); }
+    .hero-copy { max-width: 490px; margin: 0; color: #b7ada0; font-size: 16px; line-height: 1.75; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button { min-height: 50px; display: inline-flex; justify-content: center; align-items: center; gap: 10px; padding: 0 20px; border-radius: 999px; font-weight: 700; font-size: 13px; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--accent); color: var(--ink); }
+    .button-primary:hover { background: #e1c7a7; }
+    .button-outline { border: 1px solid rgba(255,255,255,.24); color: var(--white); }
+    .button svg { width: 16px; height: 16px; }
+    .hero-proof { display: flex; align-items: center; gap: 14px; margin-top: 42px; color: #b7ada0; font-size: 11px; }
+    .avatars { display: flex; padding-left: 6px; }
+    .avatar { display: grid; place-items: center; width: 29px; height: 29px; margin-left: -6px; border: 2px solid var(--ink); border-radius: 50%; background: #e2d1bd; color: #493a2b; font-size: 10px; font-weight: 800; }
+    .avatar:nth-child(2) { background: #d8b99a; }
+    .avatar:nth-child(3) { background: #c7b9a7; }
+    .proof-stars { color: var(--accent); letter-spacing: 2px; font-size: 12px; }
+
+    .assembly {
+      position: relative;
+      height: 435px;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+    .assembly-glow { position: absolute; width: 300px; height: 300px; border-radius: 50%; background: rgba(210,180,140,.15); filter: blur(80px); z-index: -1; }
+    .assembly-label {
+      position: absolute;
+      left: 3%;
+      bottom: 13%;
+      padding: 12px 15px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 13px;
+      background: rgba(255,255,255,.055);
+      backdrop-filter: blur(10px);
+      color: #e5dacb;
+      font-size: 11px;
+      line-height: 1.55;
+      animation: float 4s ease-in-out infinite;
+    }
+    .assembly-label strong { display: block; color: var(--accent); font-size: 12px; }
+    .assembly-label.right { left: auto; right: 1%; top: 15%; bottom: auto; animation-delay: -2s; }
+    .phone {
+      position: relative;
+      width: 190px;
+      height: 365px;
+      border: 5px solid #d8cec0;
+      border-radius: 34px;
+      background: #2b241d;
+      box-shadow: 0 24px 70px rgba(0,0,0,.45), inset 0 0 0 2px #786752;
+      transform: rotate(9deg);
+      animation: phone-in 1.15s cubic-bezier(.16,.78,.26,1) both, phone-float 5s 1.2s ease-in-out infinite;
+    }
+    .phone::before { content: ""; position: absolute; top: 9px; left: 50%; width: 55px; height: 13px; border-radius: 0 0 10px 10px; transform: translateX(-50%); background: #d8cec0; z-index: 4; }
+    .phone-screen {
+      position: absolute;
+      inset: 5px;
+      overflow: hidden;
+      border-radius: 25px;
+      background: linear-gradient(150deg, #33271c, #17120e 53%, #a88762);
+    }
+    .phone-screen::before { content: ""; position: absolute; width: 190px; height: 190px; right: -74px; bottom: -30px; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; box-shadow: 0 0 0 24px rgba(255,255,255,.06), 0 0 0 50px rgba(255,255,255,.04); }
+    .screen-logo { position: absolute; top: 45%; left: 0; width: 100%; text-align: center; color: var(--accent); font-size: 23px; font-weight: 800; letter-spacing: -.08em; }
+    .screen-sub { position: absolute; top: calc(45% + 33px); left: 0; width: 100%; text-align: center; color: rgba(255,255,255,.68); font-size: 7px; letter-spacing: .16em; text-transform: uppercase; }
+    .phone-button { position: absolute; top: 75px; right: -9px; width: 5px; height: 52px; border-radius: 4px; background: #d8cec0; }
+    .loose-part { position: absolute; border: 1px solid rgba(210,180,140,.65); background: rgba(210,180,140,.1); backdrop-filter: blur(4px); }
+    .loose-part.board { width: 78px; height: 110px; top: 35px; left: 4%; border-radius: 13px; transform: rotate(-15deg); animation: board-in 1s .1s both; }
+    .loose-part.board::before, .loose-part.board::after { content: ""; position: absolute; background: rgba(210,180,140,.65); }
+    .loose-part.board::before { width: 44px; height: 44px; top: 12px; left: 15px; border-radius: 50%; border: 1px solid rgba(210,180,140,.7); background: transparent; }
+    .loose-part.board::after { width: 24px; height: 24px; right: 9px; bottom: 12px; }
+    .loose-part.screw { width: 13px; height: 13px; border-radius: 50%; top: 20%; right: 9%; animation: screw-in .8s .4s both; }
+    .loose-part.screw::after { content: ""; position: absolute; width: 6px; height: 1px; top: 5px; left: 3px; background: var(--accent); transform: rotate(45deg); }
+    .assembly-caption { position: absolute; right: 12%; bottom: 8%; color: #ab9c89; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+
+    .trust-row { background: #eee6da; border-bottom: 1px solid #e3d8c9; }
+    .trust-inner { min-height: 93px; display: grid; grid-template-columns: repeat(4,1fr); align-items: center; gap: 20px; }
+    .trust-item { display: flex; align-items: center; gap: 12px; color: #30271f; }
+    .trust-icon { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 12px; background: #fffaf3; color: var(--accent-dark); }
+    .trust-icon svg { width: 18px; height: 18px; }
+    .trust-item strong { display: block; font-size: 12px; }
+    .trust-item span { display: block; margin-top: 3px; color: #817569; font-size: 10px; }
+
+    .section { padding: 92px 0; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 36px; }
+    .section-heading h2 { margin: 12px 0 0; font-size: clamp(31px, 4vw, 44px); letter-spacing: -.06em; line-height: 1.05; }
+    .section-heading p { max-width: 350px; margin: 0 0 3px; color: #786e62; font-size: 13px; line-height: 1.7; }
+    .eyebrow.light { color: var(--accent-dark); }
+
+    .services { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .service-card { min-height: 240px; padding: 27px; border: 1px solid #e6ddd1; border-radius: var(--radius); background: #fffdf9; transition: transform .25s, box-shadow .25s; }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(55,40,26,.08); }
+    .service-icon { width: 49px; height: 49px; display: grid; place-items: center; margin-bottom: 25px; border-radius: 15px; background: #f1e8dc; color: var(--accent-dark); }
+    .service-icon svg { width: 23px; height: 23px; }
+    .service-card h3 { margin: 0 0 9px; font-size: 17px; letter-spacing: -.03em; }
+    .service-card p { margin: 0; color: #817569; font-size: 12px; line-height: 1.7; }
+    .text-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 20px; color: var(--accent-dark); font-size: 11px; font-weight: 750; }
+
+    .shop { background: #efe7dc; }
+    .product-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .product-card { overflow: hidden; border: 1px solid #e6ddd1; border-radius: 20px; background: #fffdf9; }
+    .product-art { height: 210px; display: grid; place-items: center; position: relative; overflow: hidden; background: #f7f1e8; }
+    .product-photo { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+    .product-info { padding: 17px; }
+    .product-category { color: #8c8173; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+    .product-info h3 { margin: 7px 0; font-size: 14px; }
+    .product-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; }
+    .availability { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-dark); font-size: 11px; font-weight: 750; }
+    .availability::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #8c765b; box-shadow: 0 0 0 3px #eee4d7; }
+    .shop-link { margin-top: 27px; text-align: center; }
+
+    .process { color: white; background: var(--ink); }
+    .process .section-heading p { color: #b7ada0; }
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+    .step { padding-top: 22px; border-top: 1px solid rgba(255,255,255,.18); }
+    .step-number { color: var(--accent); font-size: 11px; letter-spacing: .13em; }
+    .step h3 { margin: 19px 0 9px; font-size: 17px; }
+    .step p { max-width: 300px; margin: 0; color: #b7ada0; font-size: 12px; line-height: 1.7; }
+
+    .store-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+    .store-card { overflow: hidden; margin: 0; border-radius: 20px; background: var(--white); box-shadow: 0 12px 30px rgba(62,46,29,.08); }
+    .store-photo { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+    .store-caption { padding: 14px 16px; color: #786e62; font-size: 12px; }
+    .store-subheading { margin-top: 58px; }
+
+    .cta { padding: 70px 0; background: var(--accent); }
+    .cta-inner { display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+    .cta h2 { max-width: 570px; margin: 0; font-size: clamp(30px,4vw,45px); letter-spacing: -.06em; line-height: 1.05; }
+    .cta p { margin: 12px 0 0; color: #5b4632; font-size: 13px; }
+    .cta .button { flex: 0 0 auto; background: var(--ink); color: white; }
+    .cta .button:hover { background: #29332e; }
+    footer { padding: 27px 0; color: #b7ada0; background: var(--ink); font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-links { display: flex; gap: 22px; }
+    .footer-links a:hover { color: var(--accent); }
+    #intro {
+      --wood: #d9bf9a;
+      --led: var(--accent);
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding-bottom: 90px;
+      color: #f4efe8;
+      background: radial-gradient(ellipse at 50% 55%, #2a241d 0%, #171512 72%);
+      transition: opacity .9s ease, visibility .9s ease;
+    }
+    #intro.done { opacity: 0; visibility: hidden; pointer-events: none; }
+    #intro .stage { position: relative; width: 200px; height: 400px; perspective: 1200px; }
+    #intro .floor { position: absolute; left: -60px; right: -60px; bottom: -70px; height: 90px; background: radial-gradient(ellipse, rgba(210,180,140,.22), transparent 65%); opacity: 0; animation: intro-fade 1.2s ease 1s forwards; }
+    #intro .phone { position: relative; width: 100%; height: 100%; border: 0; border-radius: 0; background: transparent; box-shadow: none; transform-style: preserve-3d; animation: intro-turn 7s ease-in-out forwards; }
+    #intro .phone::before, #intro .phone::after { content: none; }
+    #intro .ly, #intro .screw { position: absolute; }
+    #intro .ly { inset: 0; border-radius: 34px; opacity: 0; translate: 0 0 var(--ex); animation: intro-appear .9s ease-out var(--a) forwards, intro-collapse .9s cubic-bezier(.6,0,.3,1) var(--c) forwards; }
+    #intro .back { --ex: 0px; --to: 0px; --a: .1s; --c: 0s; background: linear-gradient(150deg,#8b7964,#433a31 55%,#625346); box-shadow: inset 0 0 0 2px #aa9b87,inset 0 0 0 5px #332b23,0 30px 40px #0009; }
+    #intro .graph { position: absolute; left: 22px; top: 30px; width: 130px; height: 112px; border-radius: 10px; background: linear-gradient(135deg,#34373c,#17191c); box-shadow: inset 0 0 0 1px #ffffff18; }
+    #intro .coil { position: absolute; left: 28px; top: 176px; width: 118px; height: 118px; border-radius: 50%; background: repeating-radial-gradient(circle,#c8803a 0 2px,#4a2a12 2px 4px); box-shadow: 0 0 0 4px #27302b,0 4px 8px #0009; }
+    #intro .coil::after { content: ""; position: absolute; inset: 38px; border-radius: 50%; background: #433a31; box-shadow: inset 0 2px 4px #0008; }
+    #intro .frame { --ex: 60px; --to: 4px; --a: .4s; --c: 2.8s; border: 13px solid #a7afaa; box-shadow: inset 0 0 0 2px #d6dbd8,inset 0 0 16px #000b,0 0 0 2px #50565f,0 2px 6px #0008; }
+    #intro .key { position: absolute; width: 5px; border-radius: 3px; background: linear-gradient(90deg,#c9ceca,#7b837e); box-shadow: 0 0 0 1px #3a3f47; }
+    #intro .k1 { right: -18px; top: 100px; height: 58px; }
+    #intro .k2 { left: -18px; top: 84px; height: 38px; }
+    #intro .k3 { left: -18px; top: 134px; height: 38px; }
+    #intro .k4 { left: -18px; top: 56px; height: 16px; }
+    #intro .ant { position: absolute; width: 3px; height: 13px; background: #101216; }
+    #intro .sim { position: absolute; left: -13px; top: 230px; width: 13px; height: 4px; background: #2a2d30; }
+    #intro .usb { position: absolute; left: 50%; bottom: -11px; width: 44px; height: 9px; margin-left: -22px; border-radius: 5px; background: #0a0b0d; box-shadow: inset 0 0 0 1px #3a3f47; }
+    #intro .grill { position: absolute; bottom: -10px; width: 36px; height: 6px; background: radial-gradient(circle,#050505 1.5px,transparent 2px) 0 0/6px 6px; }
+    #intro .pent { position: absolute; bottom: -10px; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle,#111 35%,#9aa0a6 40%,#555 70%); }
+    #intro .inner { --ex: 115px; --to: 8px; --a: .7s; --c: 3.3s; inset: 13px; border-radius: 20px; }
+    #intro .board { position: absolute; left: 0; top: 0; width: 56%; height: 46%; border-radius: 12px; background-color: #102019; background-image: linear-gradient(90deg,#3b80594a 1px,transparent 1px),linear-gradient(#3b80594a 1px,transparent 1px),linear-gradient(135deg,#183729,#0b1711 72%); background-size: 12px 12px,12px 12px,auto; box-shadow: inset 0 0 0 2px #345540,inset 0 0 16px #0008; clip-path: polygon(0 0,100% 0,100% 60%,82% 60%,82% 100%,0 100%); filter: drop-shadow(0 8px 8px #000a); }
+    #intro .board::before { content: ""; position: absolute; inset: 5px; opacity: .65; background: linear-gradient(90deg,transparent 14%,#b77a3a 14% 15%,transparent 15% 47%,#b77a3a 47% 48%,transparent 48%),linear-gradient(0deg,transparent 20%,#b77a3a 20% 21%,transparent 21% 68%,#b77a3a 68% 69%,transparent 69%); }
+    #intro .sh { position: absolute; border-radius: 3px; background: radial-gradient(circle,#0003 1px,transparent 1.5px) 0 0/7px 7px,linear-gradient(135deg,#dde1e6,#868d96); box-shadow: inset 0 0 0 2px #fff7,inset 0 0 0 3px #0003,0 3px 5px #000a; }
+    #intro .s1 { left: 8px; top: 10px; width: 52px; height: 46px; }
+    #intro .s2 { left: 66px; top: 10px; width: 24px; height: 30px; }
+    #intro .s3 { left: 8px; top: 64px; width: 40px; height: 30px; }
+    #intro .s4 { left: 54px; top: 64px; width: 26px; height: 18px; }
+    #intro .con { position: absolute; width: 16px; height: 6px; border-radius: 1px; background: linear-gradient(180deg,#f0c77b,#b77b35); box-shadow: 0 0 0 1px #3b2f12; }
+    #intro .cam { position: absolute; top: 0; right: 0; width: 76px; height: 84px; border-radius: 16px; background: linear-gradient(145deg,#4a5059,#23272d); box-shadow: inset 0 0 0 2px #868e98,0 6px 10px #0009; }
+    #intro .lens { position: absolute; width: 28px; height: 28px; border: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%,#b9d1c1 0,#40574a 10%,#14221a 30%,#05070d 62%); box-shadow: 0 0 0 2px #d7dcd8,0 0 0 4px #626a66,0 2px 6px #000,inset 0 0 3px #d6ead8; }
+    #intro .l1 { left: 7px; top: 7px; }
+    #intro .l2 { left: 7px; top: 49px; }
+    #intro .l3 { left: 41px; top: 28px; }
+    #intro .fl { position: absolute; left: 52px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: #ffe9a8; box-shadow: 0 0 6px #ffe9a8; }
+    #intro .flex { position: absolute; height: 12px; border-radius: 3px; background: linear-gradient(180deg,#e2a35a,#ac6332 58%,#6e3c24); box-shadow: inset 0 1px 0 #f4c27b,inset 0 -2px 0 #713d24,0 2px 4px #0008; }
+    #intro .f1 { left: 86px; top: 88px; width: 56px; }
+    #intro .f2 { left: 30px; top: 186px; width: 44px; }
+    #intro .bat { position: absolute; top: 30%; left: 0; right: 0; height: 215px; background: repeating-linear-gradient(110deg,transparent 0 7px,#ffffff0c 8px 9px,transparent 10px 15px),linear-gradient(160deg,#e0e3e5,#979da1 60%,#c6cbcc); box-shadow: inset 0 0 0 1px #f4f5f6,inset 0 0 0 3px #777e82; clip-path: polygon(60% 0,100% 0,100% 100%,0 100%,0 42%,60% 42%); filter: drop-shadow(0 8px 10px #000a); }
+    #intro .bat::before { content: "Li-ion 3.85 V\A 15.3 Wh · 3969 mAh"; position: absolute; top: 112px; left: 14px; width: 104px; height: 54px; padding: 8px; border-radius: 3px; color: #2b2f35; background: #eceff2; white-space: pre; font: 700 8px/1.8 system-ui,sans-serif; }
+    #intro .bat::after { content: ""; position: absolute; top: 150px; left: 20px; width: 70px; height: 10px; background: repeating-linear-gradient(90deg,#222 0 1px,transparent 1px 3px,#222 3px 5px,transparent 5px 6px); }
+    #intro .tab { position: absolute; top: 318px; width: 14px; height: 40px; border-radius: 2px; background: linear-gradient(90deg,#f1f3f5,#bcc2c9); box-shadow: 0 2px 4px #0008; }
+    #intro .t1 { left: 84px; }
+    #intro .t2 { left: 102px; }
+    #intro .tap { position: absolute; bottom: 0; left: 0; width: 78px; height: 44px; border-radius: 8px; background: linear-gradient(180deg,#cdd2d8,#7c838c 60%,#a9aeb5); box-shadow: inset 0 0 0 2px #fff6,0 6px 10px #000a; }
+    #intro .tap::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 14px; border-radius: 0 8px 8px 0; background: #202328; }
+    #intro .spk { position: absolute; right: 0; bottom: 0; width: 54px; height: 44px; border-radius: 8px; background: radial-gradient(circle,#555 1px,transparent 1.5px) 0 0/6px 6px,#121417; box-shadow: inset 0 0 0 2px #8a9099,0 6px 10px #000a; }
+    #intro .screw { width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 30%,#fff,#a0a6ae 45%,#4a4f57); box-shadow: 0 2px 3px #000a; opacity: 0; translate: 0 0 300px; animation: intro-drop .5s ease-in forwards; animation-delay: calc(4s + var(--k)*.1s); }
+    #intro .screw::before, #intro .screw::after { content: ""; position: absolute; top: 5px; left: 2px; right: 2px; height: 2px; background: #2b2f35; }
+    #intro .screw::after { transform: rotate(90deg); }
+    #intro .glass { --ex: 210px; --to: 14px; background: #05060a; box-shadow: inset 0 0 0 4px #0f1216,inset 0 0 0 6px #2c323a; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; overflow: hidden; animation: intro-appear .9s ease-out 1s forwards,intro-collapse .9s cubic-bezier(.6,0,.3,1) 4.9s forwards,intro-halo 1.2s ease-out 6s forwards; }
+    #intro .glass::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 38%,#72583b,#32261a 44%,#100c08 78%); opacity: 0; animation: intro-fade 1s ease-out 6s forwards; }
+    #intro .glass::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg,transparent 38%,#ffffff26 50%,transparent 62%); }
+    #intro .notch { position: absolute; z-index: 1; top: 0; left: 50%; width: 100px; height: 22px; margin-left: -50px; border-radius: 0 0 14px 14px; background: #000; }
+    #intro .sp { position: absolute; top: 7px; left: 50%; width: 30px; height: 4px; margin-left: -15px; border-radius: 2px; background: #2a2d33; }
+    #intro .fc { position: absolute; top: 6px; left: 14px; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle,#c3ad8b,#000 70%); }
+    #intro .ir { position: absolute; top: 8px; right: 16px; width: 5px; height: 5px; border-radius: 50%; background: #1b1d22; }
+    #intro .scan { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 3px; background: var(--led); box-shadow: 0 0 16px 4px var(--led); opacity: 0; animation: intro-scan 1s linear 5.5s forwards; }
+    #intro .sb { position: absolute; z-index: 1; top: 6px; left: 22px; right: 22px; display: flex; align-items: center; gap: 6px; color: #fff; font: 700 10px system-ui,sans-serif; opacity: 0; animation: intro-text .9s ease-out 6.5s forwards; }
+    #intro .sb b { margin-right: auto; }
+    #intro .sig { width: 14px; height: 8px; background: repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 4px); clip-path: polygon(0 100%,100% 100%,100% 0); }
+    #intro .bt { width: 20px; height: 10px; padding: 1px; border: 1.5px solid #fff; border-radius: 3px; background: linear-gradient(90deg,#fff 75%,transparent 75%); background-clip: content-box; }
+    #intro .home { position: absolute; z-index: 1; bottom: 12px; left: 50%; width: 72px; height: 4px; margin-left: -36px; border-radius: 2px; background: #ffffffaa; opacity: 0; animation: intro-text .9s ease-out 6.6s forwards; }
+    #intro .logo { position: relative; z-index: 1; overflow: visible; filter: drop-shadow(0 0 6px rgba(210,180,140,.45)); }
+    #intro .ln { font-family: system-ui,sans-serif; font-weight: 700; stroke: var(--led); stroke-width: 1.1; fill: #f4efe8; fill-opacity: 0; stroke-dasharray: 260; stroke-dashoffset: 260; clip-path: inset(0 100% 0 0); animation: intro-draw 1.5s ease-in-out var(--w) forwards,intro-wipe 1.5s linear var(--w) forwards,intro-fill .8s ease-out calc(var(--w) + 1.3s) forwards; }
+    #intro .ln2 { fill: var(--wood); }
+    #intro .cap { position: absolute; left: 0; right: 0; bottom: -92px; height: 20px; text-align: center; color: #a9a49c; font: 600 14px/1.4 system-ui,sans-serif; }
+    #intro .cap span { position: absolute; left: 0; right: 0; opacity: 0; animation: intro-caption 2s ease var(--t) both; }
+    #intro .cap .fin { color: var(--led); animation: intro-text .8s ease-out 8.7s forwards; }
+    #intro .prog { position: absolute; bottom: -118px; left: 50%; width: 160px; height: 3px; margin-left: -80px; overflow: hidden; border-radius: 2px; background: #ffffff22; }
+    #intro .prog::after { content: ""; position: absolute; inset: 0; background: var(--led); box-shadow: 0 0 10px var(--led); transform: scaleX(0); transform-origin: left; animation: intro-progress 9.6s linear forwards; }
+    #skip, #replay { padding: 8px 14px; border: 1px solid #ffffff44; border-radius: 99px; color: #f4efe8; background: transparent; font: 600 13px system-ui,sans-serif; cursor: pointer; }
+    #skip { position: absolute; z-index: 2; top: max(16px,env(safe-area-inset-top,0px)); right: max(16px,env(safe-area-inset-right,0px)); }
+    #skip:focus-visible, #replay:focus-visible { outline: 3px solid var(--led); outline-offset: 3px; }
+    #replay { padding: 0; border: 0; color: inherit; font: inherit; }
+    #replay:hover { color: var(--accent); }
+    @keyframes intro-turn { 0% { transform: rotateX(62deg) rotateZ(-42deg); } 60% { transform: rotateX(56deg) rotateZ(-22deg); } 88%,100% { transform: rotateX(0) rotateZ(0); } }
+    @keyframes intro-appear { from { opacity: 0; transform: translateY(90px); } to { opacity: 1; transform: none; } }
+    @keyframes intro-collapse { to { translate: 0 0 var(--to); } }
+    @keyframes intro-fade { to { opacity: 1; } }
+    @keyframes intro-drop { to { opacity: 1; translate: 0 0 10px; } }
+    @keyframes intro-halo { to { box-shadow: inset 0 0 0 4px #0f1216,inset 0 0 0 6px rgba(210,180,140,.6),0 0 50px 8px rgba(210,180,140,.35); } }
+    @keyframes intro-scan { 0% { top: 0; opacity: 1; } 100% { top: 100%; opacity: 0; } }
+    @keyframes intro-text { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes intro-draw { to { stroke-dashoffset: 0; } }
+    @keyframes intro-wipe { to { clip-path: inset(0 0 0 0); } }
+    @keyframes intro-fill { to { fill-opacity: 1; } }
+    @keyframes intro-caption { 0% { opacity: 0; transform: translateY(6px); } 20%,80% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+    @keyframes intro-progress { to { transform: scaleX(1); } }
+
+    @keyframes phone-in { from { opacity: 0; transform: translate(35px, 30px) rotate(26deg) scale(.8); } to { opacity: 1; transform: translate(0,0) rotate(9deg) scale(1); } }
+    @keyframes phone-float { 0%,100% { transform: translateY(0) rotate(9deg); } 50% { transform: translateY(-9px) rotate(7deg); } }
+    @keyframes board-in { from { opacity: 0; transform: translate(-35px,-25px) rotate(-45deg); } to { opacity: 1; transform: translate(0,0) rotate(-15deg); } }
+    @keyframes screw-in { from { opacity: 0; transform: translate(30px,-30px) rotate(180deg); } to { opacity: 1; transform: translate(0,0) rotate(0); } }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .assembly { transform: scale(.9); }
+      .product-grid { grid-template-columns: repeat(2,1fr); }
+      .trust-inner { grid-template-columns: repeat(2,1fr); padding: 20px 0; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 36px, var(--max)); }
+      .topbar .wrap { flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; }
+      .nav { min-height: 68px; }
+      .nav-links { display: none; position: absolute; z-index: 5; top: 110px; left: 0; right: 0; padding: 20px 24px; flex-direction: column; align-items: flex-start; gap: 19px; background: #17201d; border-top: 1px solid var(--line); }
+      .nav-links.open { display: flex; }
+      .menu-button { display: grid; place-items: center; }
+      .catalog-button { height: 39px; padding: 0 11px; }
+      .hero { min-height: 0; }
+      .hero-inner { grid-template-columns: 1fr; padding: 63px 0 52px; }
+      h1 { max-width: 480px; font-size: clamp(46px, 13vw, 66px); }
+      .hero-copy { font-size: 14px; }
+      .hero-proof { margin-top: 27px; }
+      .assembly { height: 355px; margin: 10px -15px -4px; transform: scale(.9); }
+      .assembly-label { left: 0; bottom: 7%; }
+      .assembly-label.right { right: 0; top: 8%; }
+      .phone { transform: scale(.88) rotate(9deg); }
+      .hero::after { width: 380px; height: 380px; right: -40%; }
+      .trust-inner { gap: 20px 10px; }
+      .trust-item { gap: 9px; }
+      .trust-item strong { font-size: 10px; }
+      .trust-item span { font-size: 9px; }
+      .trust-icon { width: 33px; height: 33px; }
+      .section { padding: 66px 0; }
+      .section-heading { display: block; margin-bottom: 27px; }
+      .section-heading p { margin-top: 14px; }
+      .services { grid-template-columns: 1fr; gap: 11px; }
+      .service-card { min-height: auto; padding: 22px; }
+      .service-icon { margin-bottom: 17px; }
+      .product-grid { gap: 11px; }
+      .product-art { height: 175px; }
+      .product-info { padding: 14px; }
+      .product-info h3 { font-size: 12px; }
+      .steps { grid-template-columns: 1fr; gap: 25px; }
+      .step { padding-top: 17px; }
+      .step h3 { margin-top: 12px; }
+      .store-grid { gap: 12px; }
+      .store-card { border-radius: 14px; }
+      .store-caption { padding: 11px; font-size: 10px; }
+      .store-subheading { margin-top: 42px; }
+      .cta { padding: 55px 0; }
+      .cta-inner { display: block; }
+      .cta .button { margin-top: 22px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-links { flex-wrap: wrap; gap: 14px; }
+      #intro { padding-bottom: 80px; }
+      #intro .stage { transform: scale(.85); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="intro" aria-label="Animación de ensamblaje de un celular">
+    <button id="skip" type="button">Saltar intro</button>
+    <div class="stage">
+      <div class="floor"></div>
+      <div class="prog"></div>
+      <div class="cap" aria-live="polite">
+        <span style="--t:.9s">Revisando cada pieza</span>
+        <span style="--t:2.9s">Colocando placa y batería</span>
+        <span style="--t:4.9s">Probando la pantalla</span>
+        <span style="--t:6.6s">Escribiendo el logo</span>
+        <span class="fin">Listo para usar</span>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="ly back"><i class="graph"></i><i class="coil"></i></div>
+        <div class="ly frame">
+          <i class="key k1"></i><i class="key k2"></i><i class="key k3"></i><i class="key k4"></i><i class="sim"></i>
+          <i class="ant" style="left:36px;top:-13px"></i><i class="ant" style="right:36px;top:-13px"></i>
+          <i class="ant" style="left:36px;bottom:-13px"></i><i class="ant" style="right:36px;bottom:-13px"></i>
+          <i class="grill" style="left:8px"></i><i class="grill" style="right:8px"></i>
+          <i class="pent" style="left:52px"></i><i class="pent" style="right:52px"></i><i class="usb"></i>
+        </div>
+        <div class="ly inner">
+          <div class="board">
+            <i class="sh s1"></i><i class="sh s2"></i><i class="sh s3"></i><i class="sh s4"></i>
+            <i class="con" style="left:8px;top:104px"></i><i class="con" style="left:30px;top:104px"></i>
+            <i class="con" style="right:6px;top:34px"></i><i class="con" style="right:6px;top:48px"></i>
+          </div>
+          <div class="cam"><i class="lens l1"></i><i class="lens l2"></i><i class="lens l3"></i><i class="fl"></i></div>
+          <i class="flex f1"></i><i class="flex f2"></i><div class="bat"></div>
+          <i class="tab t1"></i><i class="tab t2"></i><div class="tap"></div><div class="spk"></div>
+        </div>
+        <i class="screw" style="--k:0;left:22px;top:22px"></i>
+        <i class="screw" style="--k:1;left:166px;top:22px"></i>
+        <i class="screw" style="--k:2;left:22px;top:188px"></i>
+        <i class="screw" style="--k:3;left:166px;top:188px"></i>
+        <i class="screw" style="--k:4;left:22px;top:366px"></i>
+        <i class="screw" style="--k:5;left:166px;top:366px"></i>
+        <div class="ly glass">
+          <i class="notch"><i class="sp"></i><i class="fc"></i><i class="ir"></i></i>
+          <i class="scan"></i><span class="sb"><b>9:41</b><i class="sig"></i><i class="bt"></i></span>
+          <i class="home"></i>
+          <svg class="logo" viewBox="0 0 150 80" width="150" height="80" role="img" aria-label="Miko Móvil">
+            <text class="ln" style="--w:6.4s" x="75" y="42" text-anchor="middle" font-size="32">MIKO</text>
+            <text class="ln ln2" style="--w:7.4s" x="75" y="68" text-anchor="middle" font-size="16" letter-spacing="3">MOVIL</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="topbar">
+    <div class="wrap">
+      <span><strong>Diagnóstico sin costo</strong> · Servicio rápido y con garantía</span>
+      <span>Lun–Sáb: 9:00 a. m. – 9:00 p. m. · Dom: 9:00 a. m. – 7:00 p. m.</span>
+    </div>
+  </div>
+  <header class="nav-shell">
+    <nav class="nav wrap" aria-label="Navegación principal">
+      <a class="brand" href="#" aria-label="Miko Móvil, inicio">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 5h4M11 18.5h2"/></svg></span>
+        <span>Miko <span>Móvil</span></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#servicios">Reparaciones</a>
+        <a href="#tienda">Tienda</a>
+        <a href="#proceso">Cómo funciona</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <div class="nav-actions">
+        <a class="catalog-button" href="#tienda" aria-label="Ver productos disponibles">Disponibles</a>
+        <button class="menu-button" id="menuButton" type="button" aria-label="Abrir menú" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner wrap">
+        <div>
+          <span class="eyebrow">Tu centro de tecnología móvil</span>
+          <h1 tabindex="-1">Tu celular,<br>como <span>nuevo.</span></h1>
+          <p class="hero-copy">Reparamos lo que te conecta. También encuentras celulares y accesorios seleccionados para acompañarte todos los días.</p>
+          <div class="hero-buttons">
+            <a class="button button-primary" href="#servicios">Quiero reparar mi celular <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="button button-outline" href="#tienda">Explorar tienda</a>
+          </div>
+          <div class="hero-proof">
+            <div class="avatars" aria-hidden="true"><span class="avatar">M</span><span class="avatar">L</span><span class="avatar">J</span></div>
+            <span><span class="proof-stars">★★★★★</span><br>Confianza que se nota en cada reparación</span>
+          </div>
+        </div>
+        <div class="assembly" aria-label="Animación de un celular ensamblándose">
+          <div class="assembly-glow"></div>
+          <div class="loose-part board"></div>
+          <div class="loose-part screw"></div>
+          <div class="phone">
+            <div class="phone-screen"><div class="screen-logo">Miko</div><div class="screen-sub">Tecnología que conecta</div></div>
+            <div class="phone-button"></div>
+          </div>
+          <div class="assembly-label"><strong>Precisión técnica</strong>Piezas, cuidado<br>y experiencia.</div>
+          <div class="assembly-label right"><strong>Listo para volver</strong>Tu equipo en<br>buenas manos.</div>
+          <span class="assembly-caption">Cada pieza cuenta</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-row" aria-label="Beneficios">
+      <div class="trust-inner wrap">
+        <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4.5 6v5.5c0 4.7 3.2 7.8 7.5 9.5 4.3-1.7 7.5-4.8 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg></span><div><strong>Reparación garantizada</strong><span>Confianza en cada arreglo</span></div></div>
+        <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><strong>Servicio ágil</strong><span>Tu tiempo también importa</span></div></div>
+        <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18l-2 13H5L3 7Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></span><div><strong>Productos originales</strong><span>Accesorios seleccionados</span></div></div>
+        <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-4 2v-5.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg></span><div><strong>Atención cercana</strong><span>Te asesoramos sin vueltas</span></div></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="servicios">
+      <div class="section-heading">
+        <div><span class="eyebrow light">Soluciones para tu equipo</span><h2>Volvemos a conectarte.</h2></div>
+        <p>Un buen diagnóstico es el primer paso. Cuéntanos qué le pasa a tu celular y encontramos la mejor solución.</p>
+      </div>
+      <div class="services">
+        <article class="service-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Pantallas y displays</h3><p>Reemplazo de pantalla con cuidado y componentes de calidad para que todo vuelva a verse bien.</p>
+          <a class="text-link" href="#contacto">Consultar reparación <span>→</span></a>
+        </article>
+        <article class="service-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg></div>
+          <h3>Batería y carga</h3><p>¿Se descarga rápido o no carga? Revisamos batería, puerto y conexión para encontrar el origen.</p>
+          <a class="text-link" href="#contacto">Consultar reparación <span>→</span></a>
+        </article>
+        <article class="service-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></div>
+          <h3>Software y diagnóstico</h3><p>Solución de fallas, configuración y revisión completa para que tu equipo funcione como debe.</p>
+          <a class="text-link" href="#contacto">Consultar reparación <span>→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shop" id="tienda">
+      <div class="wrap">
+        <div class="section-heading">
+        <div><span class="eyebrow light">Tecnología para todos los días</span><h2>Productos disponibles.</h2></div>
+        <p>Consulta los celulares y accesorios disponibles en tienda.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-art"><img class="product-photo" src="airpods-pro-2.png" alt="Audífonos AirPods Pro de segunda generación en su caja"></div>
+            <div class="product-info"><span class="product-category">Accesorios</span><h3>AirPods Pro (2.ª generación)</h3><div class="product-bottom"><span class="availability">Disponible</span></div></div>
+          </article>
+          <article class="product-card">
+            <div class="product-art"><img class="product-photo" src="airpods-3.png" alt="Audífonos blancos dentro de su caja de empaque"></div>
+            <div class="product-info"><span class="product-category">Accesorios</span><h3>AirPods (3.ª generación)</h3><div class="product-bottom"><span class="availability">Disponible</span></div></div>
+          </article>
+          <article class="product-card">
+            <div class="product-art"><img class="product-photo" src="samsung-buds3.png" alt="Caja de audífonos Samsung Buds3"></div>
+            <div class="product-info"><span class="product-category">Accesorios</span><h3>Samsung Buds3</h3><div class="product-bottom"><span class="availability">Disponible</span></div></div>
+          </article>
+          <article class="product-card">
+            <div class="product-art"><img class="product-photo" src="samsung-buds3-fe.png" alt="Caja de audífonos Samsung Buds3 FE"></div>
+            <div class="product-info"><span class="product-category">Accesorios</span><h3>Samsung Buds3 FE</h3><div class="product-bottom"><span class="availability">Disponible</span></div></div>
+          </article>
+          <article class="product-card">
+            <div class="product-art"><img class="product-photo" src="samsung-buds-pro.png" alt="Caja de audífonos Samsung Buds Pro"></div>
+            <div class="product-info"><span class="product-category">Accesorios</span><h3>Samsung Buds Pro</h3><div class="product-bottom"><span class="availability">Disponible</span></div></div>
+          </article>
+          <article class="product-card">
+            <div class="product-art"><img class="product-photo" src="iphone-usbc-60w.png" alt="Caja de cable de carga USB-C de 60 W para iPhone"></div>
+            <div class="product-info"><span class="product-category">Cables</span><h3>Cable USB-C para iPhone · 60 W</h3><div class="product-bottom"><span class="availability">Disponible</span></div></div>
+          </article>
+          <article class="product-card">
+            <div class="product-art"><img class="product-photo" src="iphone-usbc-lightning.png" alt="Caja de cable USB-C a Lightning de un metro"></div>
+            <div class="product-info"><span class="product-category">Cables</span><h3>Cable USB-C a Lightning · 1 m</h3><div class="product-bottom"><span class="availability">Disponible</span></div></div>
+          </article>
+          <article class="product-card">
+            <div class="product-art"><img class="product-photo" src="iphone-charger-60w.png" alt="Caja de adaptador de corriente de 40 W con máximo de 60 W"></div>
+            <div class="product-info"><span class="product-category">Cargadores</span><h3>Cubo cargador iPhone · 60 W máx.</h3><div class="product-bottom"><span class="availability">Disponible</span></div></div>
+          </article>
+          <article class="product-card">
+            <div class="product-art"><img class="product-photo" src="iphone-charger-20w.png" alt="Caja de adaptador de corriente USB-C de 20 W para iPhone"></div>
+            <div class="product-info"><span class="product-category">Cargadores</span><h3>Cubo cargador USB-C iPhone · 20 W</h3><div class="product-bottom"><span class="availability">Disponible</span></div></div>
+          </article>
+        </div>
+        <div class="shop-link"><a class="button button-outline" style="border-color:#d5c5b0;color:#443629" href="#contacto">Consultar disponibilidad <span>→</span></a></div>
+      </div>
+    </section>
+
+    <section class="section process" id="proceso">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><span class="eyebrow">Simple y transparente</span><h2>Así de fácil es reparar.</h2></div>
+          <p>Te acompañamos de principio a fin, con información clara y sin sorpresas.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><span class="step-number">01 — NOS CUENTAS</span><h3>Hablemos de tu equipo</h3><p>Escríbenos o visítanos y dinos qué problema estás notando.</p></article>
+          <article class="step"><span class="step-number">02 — LO REVISAMOS</span><h3>Diagnóstico claro</h3><p>Revisamos el celular y te explicamos las opciones antes de empezar.</p></article>
+          <article class="step"><span class="step-number">03 — LO REPARAMOS</span><h3>Vuelve a disfrutarlo</h3><p>Hacemos el trabajo con cuidado y te lo entregamos listo para usar.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section store" aria-labelledby="store-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><span class="eyebrow light">Visítanos</span><h2 id="store-title">Así es nuestro local.</h2></div>
+          <p>Conoce nuestro espacio en Galería Malvinas y encuentra equipos y accesorios para tu celular.</p>
+        </div>
+        <div class="store-grid">
+          <figure class="store-card">
+            <img class="store-photo" src="local-miko-movil-1.png" alt="Vitrina con celulares y accesorios en el local de Miko Móvil" loading="lazy" decoding="async">
+            <figcaption class="store-caption">Vitrina de equipos y accesorios</figcaption>
+          </figure>
+          <figure class="store-card">
+            <img class="store-photo" src="local-miko-movil-2.png" alt="Otra vista del mostrador y las vitrinas del local de Miko Móvil" loading="lazy" decoding="async">
+            <figcaption class="store-caption">Vista del mostrador</figcaption>
+          </figure>
+        </div>
+        <div class="section-heading store-subheading">
+          <div><span class="eyebrow light">Reparación técnica</span><h2>Zona de trabajo.</h2></div>
+          <p>Así luce el espacio donde realizamos diagnósticos y reparaciones de celulares.</p>
+        </div>
+        <div class="store-grid">
+          <figure class="store-card">
+            <img class="store-photo" src="zona-trabajo-1.png" alt="Microscopio y equipo sobre la mesa de reparación de celulares" loading="lazy" decoding="async">
+            <figcaption class="store-caption">Microscopio y equipo técnico</figcaption>
+          </figure>
+          <figure class="store-card">
+            <img class="store-photo" src="zona-trabajo-2.png" alt="Microscopio y estación de soldadura en el área de reparación" loading="lazy" decoding="async">
+            <figcaption class="store-caption">Herramientas para reparación móvil</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contacto">
+      <div class="cta-inner wrap">
+        <div><h2>¿Listo para darle una segunda vida a tu celular?</h2><p>Escríbenos. Estamos aquí para ayudarte.</p><p>Visítanos en Galería Malvinas - Av. Grau, puesto 11.</p></div>
+        <a class="button" href="https://wa.me/51916139960" target="_blank" rel="noopener noreferrer">Contactar por WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner wrap">
+      <a class="brand" href="#"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 5h4M11 18.5h2"/></svg></span><span>Miko <span>Móvil</span></span></a>
+      <span>© 2026 Miko Móvil. Tecnología y servicio con confianza.</span>
+      <div class="footer-links"><a href="#servicios">Reparaciones</a><a href="#tienda">Tienda</a><a href="#contacto">Contacto</a><button id="replay" type="button">Ver intro</button></div>
+    </div>
+  </footer>
+  <script>
+    const intro = document.getElementById("intro");
+    let introStage = intro.querySelector(".stage");
+    const skipIntro = document.getElementById("skip");
+    const replayIntro = document.getElementById("replay");
+    const heroHeading = document.querySelector("main h1");
+    let introTimer;
+
+    function closeIntro() {
+      intro.classList.add("done");
+      intro.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      window.clearTimeout(introTimer);
+      heroHeading.focus({ preventScroll: true });
+    }
+
+    function playIntro() {
+      const newStage = introStage.cloneNode(true);
+      introStage.replaceWith(newStage);
+      introStage = newStage;
+      intro.classList.remove("done");
+      intro.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      skipIntro.focus();
+      window.clearTimeout(introTimer);
+      introTimer = window.setTimeout(closeIntro, 10400);
+    }
+
+    skipIntro.addEventListener("click", closeIntro);
+    replayIntro.addEventListener("click", playIntro);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !intro.classList.contains("done")) closeIntro();
+    });
+
+    document.body.style.overflow = "hidden";
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      closeIntro();
+    } else {
+      skipIntro.focus();
+      introTimer = window.setTimeout(closeIntro, 10400);
+    }
+
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Abrir menú");
+      });
+    });
+  </script>
+</body>
+</html>
